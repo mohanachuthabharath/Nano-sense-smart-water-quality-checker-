@@ -110,3 +110,21 @@ void loop() {
 
   delay(2000);
 }
+
+
+
+
+expected output:
+
+
+Expected Serial Monitor output
+NANOSENSE
+pH sensor raw
+512
+Turbidity raw
+420
+TDS raw
+350
+Conductivity raw
+280
+Temperature 28.5 °C
