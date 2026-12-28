@@ -1,0 +1,59 @@
+DS18B20, connections are:
+Sensor wire Arduino Uno
+Red 5V
+Black GND
+Yellow (DATA) A4
+
+also need a 4.7kΩ pull-up resistor between DATA and 5V.
+
+
+In Arduino IDE:
+Open Sketch → Include Library → Manage Libraries.
+Search for OneWire and install it.
+Search for DallasTemperature and install it.
+
+Arduino testing code
+
+
+
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+#define ONE_WIRE_BUS A4
+
+OneWire oneWire(ONE_WIRE_BUS);
+DallasTemperature sensors(&oneWire);
+
+void setup() {
+  Serial.begin(9600);
+  sensors.begin();
+
+  Serial.println("NanoSense Temperature Test");
+}
+
+void loop() {
+  sensors.requestTemperatures();
+
+  float temperature = sensors.getTempCByIndex(0);
+
+  if (temperature == DEVICE_DISCONNECTED_C) {
+    Serial.println("Sensor not detected!");
+  } 
+  else {
+    Serial.print("Temperature: ");
+    Serial.print(temperature);
+    Serial.println(" °C");
+  }
+
+  delay(1000);
+}
+
+
+Expected output;
+
+NanoSense Temperature Test
+Temperature: 28.50 °C
+Temperature: 28.56 °C
+Temperature: 28.56 °C
+
+
