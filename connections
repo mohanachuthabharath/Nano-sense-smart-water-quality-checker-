@@ -1,0 +1,25 @@
+Sensor                       Arduino Uno
+pH Sensor OUT.                    A0
+Turbidity Sensor OUT.             A1
+TDS Sensor OUT                    A2
+Conductivity Sensor OUT           A3                          
+LM35 Temperature Sensor OUT       A4
+
+
+Power connections
+Sensor VCC → Specified power supply.
+All sensor GND pins → Arduino GND.
+Arduino Uno → Laptop using USB cable.
+
+
+
+Connection diagram (simplified)
+Arduino UNO
+👇
+pH Sensor Turbidity
+👇
+TDS Sensor Conductivity
+👇
+LM35 Temperature
+👇
+All sensor grounds connect to Arduino GND.
