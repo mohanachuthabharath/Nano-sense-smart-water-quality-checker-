@@ -1,0 +1,40 @@
+1. TDS sensor connections
+
+TDS Sensor Arduino Uno
+
+VCC 5V (if supported by your module)
+GND GND
+OUT / AOUT A2
+
+program code:
+
+
+#define TDS_PIN A2
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sensorValue = analogRead(TDS_PIN);
+
+  float voltage = sensorValue * (5.0 / 1024.0);
+
+  Serial.print("Raw Value: ");
+  Serial.print(sensorValue);
+
+  Serial.print(" | Voltage: ");
+  Serial.print(voltage, 2);
+
+  Serial.println(" V");
+
+  delay(1000);
+}
+
+
+Expected output:
+
+
+Raw Value: 245 | Voltage: 1.20 V
+Raw Value: 251 | Voltage: 1.23 V
+Raw Value: 260 | Voltage: 1.27 V
