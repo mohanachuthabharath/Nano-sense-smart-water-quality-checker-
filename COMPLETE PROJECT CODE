@@ -1,0 +1,112 @@
+program code:
+
+
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+// SENSOR PIN CONNECTIONS
+#define PH_PIN A0
+#define TURBIDITY_PIN A1
+#define TDS_PIN A2
+#define CONDUCTIVITY_PIN A3
+#define TEMP_PIN A4
+#define BUZZER_PIN 8
+
+// DS18B20 SETUP
+OneWire oneWire(TEMP_PIN);
+DallasTemperature tempSensor(&oneWire);
+
+// Alarm limits: 1024 means disabled.
+// Change these only after testing and calibration.
+const int PH_MAX_RAW = 1024;
+const int TURBIDITY_MAX_RAW = 1024;
+const int TDS_MAX_RAW = 1024;
+const int EC_MAX_RAW = 1024;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  tempSensor.begin();
+
+  Serial.println("==============================");
+  Serial.println("  NANOSENSE WATER QUALITY");
+  Serial.println("       MONITORING SYSTEM");
+  Serial.println("==============================");
+
+  delay(1000);
+}
+
+void loop() {
+
+  // READ ANALOG SENSORS
+  int phValue = analogRead(PH_PIN);
+  int turbidityValue = analogRead(TURBIDITY_PIN);
+  int tdsValue = analogRead(TDS_PIN);
+  int conductivityValue = analogRead(CONDUCTIVITY_PIN);
+
+  // READ TEMPERATURE
+  tempSensor.requestTemperatures();
+  float temperature = tempSensor.getTempCByIndex(0);
+
+  // DISPLAY RESULTS
+  Serial.println("\n----- WATER QUALITY DATA -----");
+
+  Serial.print("pH Sensor Raw: ");
+  Serial.println(phValue);
+
+  Serial.print("Turbidity Raw: ");
+  Serial.println(turbidityValue);
+
+  Serial.print("TDS Raw: ");
+  Serial.println(tdsValue);
+
+  Serial.print("Conductivity Raw: ");
+  Serial.println(conductivityValue);
+
+  Serial.print("Temperature: ");
+
+  bool tempError = (temperature == DEVICE_DISCONNECTED_C);
+
+  if (tempError) {
+    Serial.println("Sensor not detected!");
+  } else {
+    Serial.print(temperature);
+    Serial.println(" °C");
+  }
+
+  // CHECK CONFIGURED ALARM LIMITS
+  bool alarm = false;
+
+  if (PH_MAX_RAW < 1024 && phValue > PH_MAX_RAW)
+    alarm = true;
+
+  if (TURBIDITY_MAX_RAW < 1024 &&
+      turbidityValue > TURBIDITY_MAX_RAW)
+    alarm = true;
+
+  if (TDS_MAX_RAW < 1024 && tdsValue > TDS_MAX_RAW)
+    alarm = true;
+
+  if (EC_MAX_RAW < 1024 &&
+      conductivityValue > EC_MAX_RAW)
+    alarm = true;
+
+  if (tempError)
+    alarm = true;
+
+  // BUZZER ALERT
+  if (alarm) {
+    Serial.println("ALERT: CHECK WATER / SENSOR!");
+    digitalWrite(BUZZER_PIN, HIGH);
+  } else {
+    Serial.println("Monitoring system running.");
+    digitalWrite(BUZZER_PIN, LOW);
+  }
+
+  Serial.println("------------------------------");
+
+  delay(2000);
+}
