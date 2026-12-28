@@ -23,3 +23,25 @@ TDS Sensor Conductivity
 LM35 Temperature
 👇
 All sensor grounds connect to Arduino GND.
+
+
+
+
+
+BUZZER CONNECTIONS 
+
+2 PIN 
+
+Buzzer pin Arduino Uno
+Positive (+) Digital pin 8
+Negative (-) GND
+
+
+3 PIN 
+
+
+Buzzer pin Arduino Uno
+S / Signal D8
++ / VCC 5V
+- / GND GND
+
